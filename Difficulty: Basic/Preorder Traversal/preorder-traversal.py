@@ -11,12 +11,14 @@ class Solution:
         ans = []
         def preorder(root):
             if root is None:
-                return None
+                return
             ans.append(root.data)
             preorder(root.left)
             preorder(root.right)
         preorder(root)
         return ans
+            
+            
         
         
         
