@@ -17,5 +17,4 @@ class Solution:
             inorder(root.right)
         inorder(root)
         return ans
-       
         
