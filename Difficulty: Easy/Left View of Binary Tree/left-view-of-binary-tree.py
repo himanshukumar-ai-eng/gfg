@@ -3,20 +3,25 @@ class Node:
     def __init__(self, val):
         self.data = val
         self.right = None
-        self.left = None 
-'''
-
+        self.left = None '''
+from collections import deque
 class Solution:
-    def rectleftView(self,root,level,res):
-        if root is None:
-            return 
-        if level == len(res):
-            res.append(root.data)
-        self.rectleftView(root.left, level + 1, res)
-        self.rectleftView(root.right, level + 1, res)
-    def leftView(self, root):
+    def leftView(self, root: 'Node') -> list:
         res = []
-        self.rectleftView(root,0,res)
-        return res
-        # code here
+        if root is None:
+            return res
+        q = deque([root])
+        ans = []
+        while q:
+            size = len(q)
+            for i in range(size):
+                curr = q.popleft()
+                if i == 0:
+                    ans.append(curr.data)
+                if curr.left:
+                    q.append(curr.left)
+                if curr.right:
+                    q.append(curr.right)
+            return ans
+        
         
