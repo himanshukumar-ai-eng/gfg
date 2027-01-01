@@ -1,28 +1,27 @@
-'''
-Definition for Node
-class Node:
-    def __init__(self, val):
-        self.data = val
-        self.left = None
-        self.right = None
-'''
+from collections import deque
+
 class Solution:
     def rightView(self, root):
-        result = []
+        ans = []
+
         if root is None:
-            return result
+            return ans
+
         q = deque([root])
+
         while q:
-            level_size = len(q)
-            for i in range(level_size):
+            size = len(q)
+
+            for i in range(size):
                 curr = q.popleft()
-                if i == level_size - 1:
-                    result.append(curr.data)
-                if curr.left is not None:
+
+                if i == size - 1:
+                    ans.append(curr.data)
+
+                if curr.left:
                     q.append(curr.left)
-                if curr.right is not None:
+
+                if curr.right:
                     q.append(curr.right)
-        return result
-        
-        
-        
+
+        return ans
